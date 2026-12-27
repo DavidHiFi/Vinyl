@@ -1046,25 +1046,34 @@ body:has(#page:focus-visible)::after {
 }
 .txtbox.hexbox { min-width: 0; width: 96px; font-variant-numeric: tabular-nums; text-transform: uppercase; }
 
+/* Same look as the volume and seek bars: a thin track, the blue to mauve fill
+   up to the thumb, and the thumb always inside the track ends. JS sets --sp
+   (0 to 1). The pill and its edge stay so it matches the other setting rows. */
 .sliderbox {
   -webkit-appearance: none; appearance: none;
-  width: 140px; height: 14px; border-radius: 999px;
+  width: 140px; height: 18px; border-radius: 999px;
   border: var(--edge-width) solid transparent;
   background: linear-gradient(var(--crust), var(--crust)) padding-box, linear-gradient(var(--edge), var(--edge)) border-box;
   cursor: pointer;
 }
 .sliderbox:hover, .sliderbox:focus-visible { background: linear-gradient(var(--crust), var(--crust)) padding-box, var(--grad) border-box; }
 .sliderbox:disabled { opacity: 0.4; pointer-events: none; }
+.sliderbox::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 999px;
+  background: var(--grad-90) left center / calc(6px + var(--sp, 0.5) * (100% - 12px)) 100% no-repeat, var(--s0);
+}
 .sliderbox::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 10px; height: 10px; border-radius: 999px;
+  width: 12px; height: 12px; margin-top: -4px; border-radius: 999px;
   background: var(--text);
-  box-shadow: 0 0 0 0 transparent;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 45%, transparent);
   transition: box-shadow 150ms ease-out;
 }
-.sliderbox:hover::-webkit-slider-thumb { box-shadow: 0 0 6px 1px color-mix(in srgb, var(--blue) 60%, transparent); }
+.sliderbox:hover::-webkit-slider-thumb, .sliderbox:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 8px color-mix(in srgb, var(--blue) 70%, transparent); }
 .sliderbox:active::-webkit-slider-thumb { background: var(--mauve); }
-.sliderbox::-moz-range-thumb { width: 10px; height: 10px; border: none; border-radius: 999px; background: var(--text); }
+.sliderbox::-moz-range-track { height: 4px; border-radius: 999px; background: var(--s0); }
+.sliderbox::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--grad-90); }
+.sliderbox::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 999px; background: var(--text); }
 
 
 /* ---------- online panel ---------- */

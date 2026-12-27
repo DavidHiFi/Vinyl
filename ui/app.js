@@ -2478,12 +2478,19 @@ function mkCombo(options, get, set, width) {
   });
   return c;
 }
+// The track fill is a CSS background sized by --sp, so every slider needs its
+// fraction kept in step with the value, on creation and while dragging.
+function syncSliderFill(s) {
+  const min = Number(s.min) || 0, max = Number(s.max);
+  if (max > min) s.style.setProperty("--sp", String(Math.min(1, Math.max(0, (parseFloat(s.value) - min) / (max - min)))));
+}
 function mkSlider(min, max, step, get, set, suffix, fmt) {
   const show = fmt || ((v) => v + (suffix || ""));
   const s = el("input", "sliderbox");
   s.type = "range"; s.min = min; s.max = max; s.step = step; s.value = get();
+  syncSliderFill(s);
   const out = el("span", "r-meta", esc(show(get())));
-  s.addEventListener("input", () => { out.textContent = show(parseFloat(s.value)); });
+  s.addEventListener("input", () => { out.textContent = show(parseFloat(s.value)); syncSliderFill(s); });
   s.addEventListener("change", () => set(parseFloat(s.value)));
   const wrap = el("span", "sctl");
   wrap.append(s, out);
@@ -2756,7 +2763,7 @@ async function screenSettings(root, token) {
     () => st.preamp_db || 0, (v) => setSetting("preamp_db", v), "", (v) => (v > 0 ? "+" : "") + v + " dB")));
   const eq = st.eq || (st.eq = {});
   const gains = (Array.isArray(eq.gains) && eq.gains.length === 10) ? eq.gains.slice() : new Array(10).fill(0);
-  const showBand = (i, g) => { bandInputs[i][0].value = g; bandInputs[i][1].textContent = (g > 0 ? "+" : "") + g; };
+  const showBand = (i, g) => { bandInputs[i][0].value = g; syncSliderFill(bandInputs[i][0]); bandInputs[i][1].textContent = (g > 0 ? "+" : "") + g; };
   const eqSend = (enabled, preset) => {
     eq.enabled = enabled; eq.preset = preset; eq.gains = gains.slice();
     // The sound changes on the next buffer; the answer is what was stored.
@@ -2773,9 +2780,10 @@ async function screenSettings(root, token) {
     const cell = el("div", "eq-band");
     const s = el("input", "sliderbox");
     s.type = "range"; s.min = -12; s.max = 12; s.step = 1; s.value = gains[i] || 0;
+    syncSliderFill(s);
     s.setAttribute("aria-label", label + " hertz");
     const out = el("span", "eq-val", (gains[i] > 0 ? "+" : "") + (gains[i] || 0));
-    s.addEventListener("input", () => { const v = parseFloat(s.value); out.textContent = (v > 0 ? "+" : "") + v; });
+    s.addEventListener("input", () => { const v = parseFloat(s.value); out.textContent = (v > 0 ? "+" : "") + v; syncSliderFill(s); });
     s.addEventListener("change", () => {
       gains[i] = parseFloat(s.value);
       // Your own shape is kept, so "Your own" brings it back after a preset.

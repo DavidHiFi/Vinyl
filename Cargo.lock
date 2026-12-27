@@ -3101,41 +3101,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
-name = "vinyl"
-version = "0.1.15"
-dependencies = [
- "cpal",
- "dirs 5.0.1",
- "discord-rich-presence",
- "embed-resource",
- "include_dir",
- "lofty",
- "md-5",
- "notify",
- "notify-debouncer-full",
- "opus-pure",
- "raw-window-handle",
- "realfft",
- "regex",
- "rfd",
- "rubato",
- "rusqlite",
- "serde",
- "serde_json",
- "sha1",
- "symphonia",
- "tao",
- "tray-icon",
- "unicode-normalization",
- "ureq",
- "webview2-com",
- "windows 0.58.0",
- "windows-core 0.58.0",
- "windows-core 0.62.2",
- "wry",
-]
-
-[[package]]
 name = "selectors"
 version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4050,6 +4015,41 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vinyl"
+version = "0.1.16"
+dependencies = [
+ "cpal",
+ "dirs 5.0.1",
+ "discord-rich-presence",
+ "embed-resource",
+ "include_dir",
+ "lofty",
+ "md-5",
+ "notify",
+ "notify-debouncer-full",
+ "opus-pure",
+ "raw-window-handle",
+ "realfft",
+ "regex",
+ "rfd",
+ "rubato",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha1",
+ "symphonia",
+ "tao",
+ "tray-icon",
+ "unicode-normalization",
+ "ureq",
+ "webview2-com",
+ "windows 0.58.0",
+ "windows-core 0.58.0",
+ "windows-core 0.62.2",
+ "wry",
+]
 
 [[package]]
 name = "vswhom"
