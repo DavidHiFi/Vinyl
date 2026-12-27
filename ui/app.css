@@ -628,7 +628,9 @@ body:has(#page:focus-visible)::after {
   position: relative;
   display: flex; align-items: center; gap: 5px;
   padding: 0 10px; flex: 1 1 0; min-width: 0;
-  overflow: hidden; white-space: nowrap;
+  /* no overflow clip here: the hover ring paints out over the band's own edge
+     (below), and the label already clips itself with its own ellipsis */
+  white-space: nowrap;
   transition: color 150ms ease-out;
 }
 /* Each column ends in a line from the dock's top edge to its bottom edge.
@@ -651,18 +653,26 @@ body:has(#page:focus-visible)::after {
 }
 .tbl-head .h-label { overflow: hidden; text-overflow: ellipsis; }
 .tbl-head .sortable { cursor: pointer; }
-/* Every header cell, the art column included, wears the app's blue to mauve
-   gradient ring around the whole cell on hover or keyboard focus (owner,
-   2026-12-27: the old bottom line looked uneven and the art header had no
-   hover at all). The ring is the standard edge trick: a mantle fill with the
-   gradient on the border, so the band behind never changes and no box fill
-   appears. The sorted column keeps its gradient label. Dragging a divider
-   does not light the ring. */
-.tbl-head > div { border: var(--edge-width) solid transparent; border-radius: 8px; }
-.tbl-head .sortable { outline: none; box-shadow: none; }
-.tbl-head > div:is(:hover:not(:has(.col-resizer:hover)), :focus-visible) {
+/* Hover or keyboard focus paints the band's own edge around that column blue
+   to mauve, OVER it, never a second ring beside it (owner, 2026-12-27). The
+   ring is a pseudo stretched out to the band's border, so the one border
+   that is already there just changes colour; the band, its fill and the
+   column widths never move. The art column gets it too. Dragging a divider
+   does not light it. The sorted column keeps its gradient label. */
+.tbl-head > div::before {
+  content: ""; position: absolute;
+  inset: calc(-1 * var(--edge-width));
+  border: var(--edge-width) solid transparent;
+  border-radius: 10px;
   background: linear-gradient(var(--mantle), var(--mantle)) padding-box, var(--grad) border-box;
+  opacity: 0; pointer-events: none;
+  transition: opacity 150ms ease-out;
 }
+.tbl-head .sortable { outline: none; box-shadow: none; }
+.tbl-head > div:is(:hover:not(:has(.col-resizer:hover)), :focus-visible)::before { opacity: 1; }
+/* while the ring owns the cell's edges, the divider line under it hides, so
+   only one border shows; dragging still shows the divider (excluded above) */
+.tbl-head > div:is(:hover:not(:has(.col-resizer:hover)), :focus-visible) .col-resizer::after { background: transparent; }
 .tbl-head .sortable:is(:hover:not(:has(.col-resizer:hover)), :focus-visible) .h-label,
 .tbl-head .sort .h-label {
   background: var(--grad-90); -webkit-background-clip: text; background-clip: text; color: transparent;
