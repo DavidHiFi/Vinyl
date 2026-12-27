@@ -94,7 +94,7 @@ fn ask_lrclib(title: &str, artist: &str, album: &str, duration: f64) -> Ask {
         .user_agent(concat!(
             "Vinyl/",
             env!("CARGO_PKG_VERSION"),
-            " (https://github.com/DavidHiFi/seamless-music-player)"
+            " (https://github.com/DavidHiFi/Vinyl)"
         ))
         .build();
     let mut down = false;

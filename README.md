@@ -1,34 +1,36 @@
 <div align="center">
 
+<img src="assets/icon-preview.png" width="100" alt="Vinyl music note">
+
 # Vinyl
 
-**A light, good-looking music player for Windows, with Soulseek and YouTube search built in.**
+**A Windows music player with synced lyrics and built-in Soulseek and YouTube search.**
 
 <h6>
   <a href="#install">Install</a>
   ·
   <a href="#features">Features</a>
   ·
-  <a href="https://github.com/DavidHiFi/seamless-music-player/releases">Releases</a>
+  <a href="https://github.com/DavidHiFi/Vinyl/releases">Releases</a>
 </h6>
 
 <img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
 
 <br><br>
 
-<a href="https://github.com/DavidHiFi/seamless-music-player/stargazers"><img src="https://img.shields.io/github/stars/DavidHiFi/seamless-music-player?style=for-the-badge&label=stars&colorA=313244&colorB=b4befe&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjM1LjI0LDg0LjM4bC0yOC4wNiwyMy42OCw4LjU2LDM1LjM5YTEzLjM0LDEzLjM0LDAsMCwxLTUuMDksMTMuOTEsMTMuNTQwLDEzLjU0MCwwLDAsMS0xNSwuNjlMMTY0LDEzOWwtMzEuNjUsMTkuMDZhMTMuNTEsMTMuNTEsMCwwLDEtMTUtLjY5LDEzLjMyLDEzLjMyMCwwLDAsMS01LjEtMTMuOTFsOC41Ni0zNS4zOUw5Mi43Niw4NC4zOGExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LTIzLjU4bDM2Ljk0LTIuOTIwLDE0LjIxLTMzLjY2YTEzLjUxLDEzLjUxLDAsMCwxLDI0Ljg2LDBsMTQuMjEsMzMuNjYsMzYuOTQsMi45MmExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LDIzLjU4Wk04OC4xMSwxMTEuODlhOCw4LDAsMCwwLTExLjMyLDBMMTguMzQsMTcwLjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1OC40NS01OC40NUE4LDgsMCwwLDAsODguMTEsMTExLjg5Wm0tLjUsNjEuMTlMMzQuMzQsMjI2LjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1My4yNi01My4yN2E4LDgsMCwwLDAtMTEuMzEtMTEuMzFabTczLTEtNTQuMjksNTQuMjhhOCw4LDAsMCwwLDExLjMyLDExLjMyMGw1NC4yOC01NC4yOGE4LDgsMCwwLDAtMTEuMzEtMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="GitHub stars"></a>
-<a href="https://github.com/DavidHiFi/seamless-music-player/releases/latest"><img src="https://img.shields.io/github/v/release/DavidHiFi/seamless-music-player?style=for-the-badge&label=release&colorA=313244&colorB=a6e3a1&logo=github&logoColor=cdd6f4" alt="Latest release"></a>
-<a href="https://github.com/DavidHiFi/seamless-music-player/releases"><img src="https://img.shields.io/github/downloads/DavidHiFi/seamless-music-player/total?style=for-the-badge&label=downloads&colorA=313244&colorB=89b4fa&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjI0LDE0NHY2NGE4LDgsMCwwLDEtOCw4SDQwYTgsOCwwLDAsMS04LThWMTQ0YTgsOCwwLDAsMSwxNiwwdjU2SDIwOFYxNDRhOCw4LDAsMCwxLDE2LDBabS0xMDEuNjYsNS42NmE4LDgsMCwwLDAsMTEuMzIsMGw0MC00MGE4LDgsMCwwLDAtMTEuMzItMTEuMzJMMTM2LDEyNC42OVYzMmE4LDgsMCwwLDAtMTYsMHY5Mi42OUw5My42Niw5OC4zNGE4LDgsMCwwLDAtMTEuMzIsMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="Total downloads"></a>
+<a href="https://github.com/DavidHiFi/Vinyl/stargazers"><img src="https://img.shields.io/github/stars/DavidHiFi/Vinyl?style=for-the-badge&label=stars&colorA=313244&colorB=b4befe&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjM1LjI0LDg0LjM4bC0yOC4wNiwyMy42OCw4LjU2LDM1LjM5YTEzLjM0LDEzLjM0LDAsMCwxLTUuMDksMTMuOTEsMTMuNTQwLDEzLjU0MCwwLDAsMS0xNSwuNjlMMTY0LDEzOWwtMzEuNjUsMTkuMDZhMTMuNTEsMTMuNTEsMCwwLDEtMTUtLjY5LDEzLjMyLDEzLjMyMCwwLDAsMS01LjEtMTMuOTFsOC41Ni0zNS4zOUw5Mi43Niw4NC4zOGExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LTIzLjU4bDM2Ljk0LTIuOTIwLDE0LjIxLTMzLjY2YTEzLjUxLDEzLjUxLDAsMCwxLDI0Ljg2LDBsMTQuMjEsMzMuNjYsMzYuOTQsMi45MmExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LDIzLjU4Wk04OC4xMSwxMTEuODlhOCw4LDAsMCwwLTExLjMyLDBMMTguMzQsMTcwLjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1OC40NS01OC40NUE4LDgsMCwwLDAsODguMTEsMTExLjg5Wm0tLjUsNjEuMTlMMzQuMzQsMjI2LjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1My4yNi01My4yN2E4LDgsMCwwLDAtMTEuMzEtMTEuMzFabTczLTEtNTQuMjksNTQuMjhhOCw4LDAsMCwwLDExLjMyLDExLjMyMGw1NC4yOC01NC4yOGE4LDgsMCwwLDAtMTEuMzEtMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="GitHub stars"></a>
+<a href="https://github.com/DavidHiFi/Vinyl/releases/latest"><img src="https://img.shields.io/github/v/release/DavidHiFi/Vinyl?style=for-the-badge&label=release&colorA=313244&colorB=a6e3a1&logo=github&logoColor=cdd6f4" alt="Latest release"></a>
+<a href="https://github.com/DavidHiFi/Vinyl/releases"><img src="https://img.shields.io/github/downloads/DavidHiFi/Vinyl/total?style=for-the-badge&label=downloads&colorA=313244&colorB=89b4fa&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjI0LDE0NHY2NGE4LDgsMCwwLDEtOCw4SDQwYTgsOCwwLDAsMS04LThWMTQ0YTgsOCwwLDAsMSwxNiwwdjU2SDIwOFYxNDRhOCw4LDAsMCwxLDE2LDBabS0xMDEuNjYsNS42NmE4LDgsMCwwLDAsMTEuMzIsMGw0MC00MGE4LDgsMCwwLDAtMTEuMzItMTEuMzJMMTM2LDEyNC42OVYzMmE4LDgsMCwwLDAtMTYsMHY5Mi42OUw5My42Niw5OC4zNGE4LDgsMCwwLDAtMTEuMzIsMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="Total downloads"></a>
 <br>
 <img src="https://img.shields.io/badge/platform-Windows-fab387?style=for-the-badge&colorA=313244&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI0NERDZGNCIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4=" alt="Platform: Windows">
-<a href="https://github.com/DavidHiFi/seamless-music-player/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal-94e2d5?style=for-the-badge&colorA=313244&logo=virustotal&logoColor=cdd6f4" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
+<a href="https://github.com/DavidHiFi/Vinyl/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal-94e2d5?style=for-the-badge&colorA=313244&logo=virustotal&logoColor=cdd6f4" alt="VirusTotal results and SHA-256 checksums for the latest stable release"></a>
 
 <br><br>
 
-<p>Your local library, synced lyrics and a visualiser in a dark frosted-glass window. It also searches Soulseek and YouTube, and uses a fraction of the memory of the player it replaces.</p>
+<p>Browse your music by artist, album or folder. Play albums without gaps, follow the lyrics or switch to the mini player.</p>
 
 <p>
-<a href="https://github.com/DavidHiFi/seamless-music-player/releases/latest"><img src="https://img.shields.io/badge/download-latest%20release-a6e3a1?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="Download the latest release" height="40"></a>
+<a href="https://github.com/DavidHiFi/Vinyl/releases/latest"><img src="https://img.shields.io/badge/download-latest%20release-a6e3a1?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="Download the latest release" height="40"></a>
 <a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/join%20the%20discord-HaloCord-b4befe?style=for-the-badge&colorA=313244&logo=discord&logoColor=cdd6f4" alt="Join the Discord server" height="40"></a>
 </p>
 
@@ -40,11 +42,14 @@
 
 ## Install
 
-1. Download `Vinyl-<version>-win64.zip` from the latest release, unzip it into a new folder and run `Vinyl.exe`.
-2. When upgrading from a version before 0.1.15, close the old player first. Use the new executable and replace any shortcuts to the old copy. Your library and settings carry over.
-3. Add your music folders on the Folders page, or drag songs and folders from Explorer onto the window. New songs show up as soon as they land in a watched folder.
+1. If you're upgrading, close the player first.
+2. Download `Vinyl-<version>-win64.zip` from the [latest release](https://github.com/DavidHiFi/Vinyl/releases/latest).
+3. Unzip it into a new folder and run `Vinyl.exe`. Replace any old shortcuts.
+4. Add music on the Folders page or drag songs and folders in from Explorer.
 
-Two channels ship: **Stable**, the finished release, and **Nightly**, the newest build from main, published as a GitHub prerelease. Settings, Updates switches between them, and the app keeps itself up to date from the one you picked.
+Versions before 0.1.15 look for the old download name. Follow the steps above once to upgrade. Vinyl keeps your library and settings.
+
+Under **Settings** > **Updates**, choose **Stable** for finished releases or **Nightly** for early builds. Click **Check for updates** to download a newer version. It installs when you next open Vinyl.
 
 If you used Dopamine before, the first start brings over your library, plays, ratings, loved songs, playlists, queue and settings. Dopamine's own files are only read, never changed.
 
@@ -75,7 +80,7 @@ Needs Rust (stable, MSVC) and the WebView2 runtime.
 ```powershell
 cargo build --release
 cargo test --release
-target\release\smp.exe --selftest
+target\release\smp.exe --selftest --no-import
 powershell -File scripts\package.ps1   # makes dist\Vinyl-<version>-win64.zip
 ```
 
@@ -91,11 +96,11 @@ Bug reports with steps to repeat them, screenshots and pull requests all help.
 
 Thanks to everyone who starred it.
 
-<a href="https://www.star-history.com/?repos=DavidHiFi%2Fseamless-music-player&amp;type=date">
+<a href="https://www.star-history.com/?repos=DavidHiFi%2FVinyl&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/seamless-music-player&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/seamless-music-player&amp;type=date" />
-    <img alt="Vinyl GitHub star history" src="https://api.star-history.com/chart?repos=DavidHiFi/seamless-music-player&amp;type=date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/Vinyl&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DavidHiFi/Vinyl&amp;type=date" />
+    <img alt="Vinyl GitHub star history" src="https://api.star-history.com/chart?repos=DavidHiFi/Vinyl&amp;type=date" />
   </picture>
 </a>
 
@@ -104,7 +109,7 @@ Thanks to everyone who starred it.
 - **Author:** Myself, [DavidHiFi](https://github.com/DavidHiFi)
 
 <!-- contributors:start -->
-- **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code) and Halo Sparks
+- **AI coding agents:** [Claude Code](https://github.com/anthropics/claude-code), [Codex](https://github.com/openai/codex), Halo Sparks and SubQ Savant
 
 <p>
   <a href="https://github.com/DavidHiFi"><img src="https://github.com/DavidHiFi.png?size=96" width="48" height="48" alt="DavidHiFi" title="DavidHiFi"></a>
@@ -120,11 +125,11 @@ Thanks to everyone who starred it.
 
 Built on [Rust](https://www.rust-lang.org/), with [tao](https://github.com/tauri-apps/tao), [wry](https://github.com/tauri-apps/wry), [Symphonia](https://github.com/pdeljanov/Symphonia), [cpal](https://github.com/RustAudio/cpal), [lofty](https://github.com/Serial-ATA/lofty-rs) and [SQLite](https://www.sqlite.org/) through [rusqlite](https://github.com/rusqlite/rusqlite).
 
-> Missing or wrong credit? [Open an issue](https://github.com/DavidHiFi/seamless-music-player/issues/new) and I'll fix it.
+> Missing or wrong credit? [Open an issue](https://github.com/DavidHiFi/Vinyl/issues/new) and I'll fix it.
 
 ## Disclaimers
 
-Most of the code was written with AI coding agents (Claude Code and Halo Sparks), with me steering and testing. The app talks to the internet only for what you turn on: Soulseek and YouTube search, scrobbling and Discord status.
+I used the AI tools Claude Code, Codex, Halo Sparks and SubQ Savant to write code and documentation. Online search, lyrics, artwork, scrobbling, Discord status and update checks can contact external services.
 
 <div align="center">
 

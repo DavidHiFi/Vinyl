@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-const FALLBACK_ICON: &str = "https://raw.githubusercontent.com/DavidHiFi/seamless-music-player/800d5b6b2f1034e4a82e828525771894d27660f4/assets/icon-preview.png";
+const FALLBACK_ICON: &str = "https://raw.githubusercontent.com/DavidHiFi/Vinyl/800d5b6b2f1034e4a82e828525771894d27660f4/assets/icon-preview.png";
 /// The owner's "Seamless Workshop" Discord app (a public id, not a secret).
 const APP_ID: &str = "1573117909683798127";
 const RETRY: Duration = Duration::from_secs(5);

@@ -13,7 +13,7 @@ use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-const REPO: &str = "DavidHiFi/seamless-music-player";
+const REPO: &str = "DavidHiFi/Vinyl";
 const AGENT: &str = concat!("Vinyl/", env!("CARGO_PKG_VERSION"));
 
 /// The build's own tag: v0.1.11 on a stable build, or the nightly tag the
