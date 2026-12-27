@@ -651,23 +651,18 @@ body:has(#page:focus-visible)::after {
 }
 .tbl-head .h-label { overflow: hidden; text-overflow: ellipsis; }
 .tbl-head .sortable { cursor: pointer; }
-/* Sortable headers sit flat in the header band, with no box of their own.
-   Hover or keyboard focus turns the label blue to mauve and draws a 2px blue
-   to mauve line under that column. No fill ever changes (owner, 2026-12-03:
-   "remove the docks within the dock"). The sorted column keeps its
-   gradient label. */
+/* Every header cell, the art column included, wears the app's blue to mauve
+   gradient ring around the whole cell on hover or keyboard focus (owner,
+   2026-12-27: the old bottom line looked uneven and the art header had no
+   hover at all). The ring is the standard edge trick: a mantle fill with the
+   gradient on the border, so the band behind never changes and no box fill
+   appears. The sorted column keeps its gradient label. Dragging a divider
+   does not light the ring. */
+.tbl-head > div { border: var(--edge-width) solid transparent; border-radius: 8px; }
 .tbl-head .sortable { outline: none; box-shadow: none; }
-.tbl-head .sortable::after {
-  content: ""; position: absolute; left: 0; right: 1px; bottom: 0; height: 2px;
-  border-radius: 1px; background: var(--grad-90);
-  opacity: 0; pointer-events: none;
-  transition: opacity 150ms ease-out;
+.tbl-head > div:is(:hover:not(:has(.col-resizer:hover)), :focus-visible) {
+  background: linear-gradient(var(--mantle), var(--mantle)) padding-box, var(--grad) border-box;
 }
-/* The line runs the full column, divider to divider (owner, 2026-12-10).
-   The end columns stop 8px in, clear of the header's rounded inner edge. */
-.tbl-head > .sortable:first-child::after { left: 8px; }
-.tbl-head > .sortable:last-child::after { right: 8px; }
-.tbl-head .sortable:is(:hover:not(:has(.col-resizer:hover)), :focus-visible)::after { opacity: 1; }
 .tbl-head .sortable:is(:hover:not(:has(.col-resizer:hover)), :focus-visible) .h-label,
 .tbl-head .sort .h-label {
   background: var(--grad-90); -webkit-background-clip: text; background-clip: text; color: transparent;

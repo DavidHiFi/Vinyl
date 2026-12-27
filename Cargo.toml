@@ -1,6 +1,6 @@
 [package]
 name = "vinyl"
-version = "0.1.16"
+version = "0.1.17"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "Vinyl: a fast Windows music player with a library, gapless playback, crossfade, EQ, lyrics, scrobbling, Discord status and online search, for Windows."
